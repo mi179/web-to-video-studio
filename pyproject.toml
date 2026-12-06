@@ -1,0 +1,10 @@
+[project]
+name = "web-to-video-studio"
+version = "0.1.0"
+description = "Universal Web Automated Demo & Audio-First AI Video Synthesis Engine"
+requires-python = ">=3.11"
+dependencies = [
+  "edge-tts>=7.0.0",
+  "playwright>=1.50.0",
+  "pillow>=10.0.0",
+]

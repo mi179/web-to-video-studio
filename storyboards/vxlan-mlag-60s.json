@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "title": "华为分布式网关 VXLAN + BGP EVPN + M-LAG 60秒演播",
+    "output_name": "vxlan-mlag-60s",
+    "version": "1.0",
+    "author": "web-to-video-studio"
+  },
+  "target": "../huawei-vxlan-mlag-lab/index.html",
+  "aspect": "16:9",
+  "theme_init": [
+    {
+      "type": "eval",
+      "script": "localStorage.setItem('lab-theme','dark'); document.documentElement.setAttribute('data-theme','dark'); localStorage.removeItem('lab-module');"
+    },
+    {
+      "type": "click",
+      "selector": "#modeSeg button[data-mode=\"novice\"]"
+    },
+    {
+      "type": "click",
+      "selector": "#tbNav a[href=\"#m0\"]"
+    },
+    {
+      "type": "wait",
+      "ms": 250
+    }
+  ],
+  "tts": {
+    "provider": "edge-tts",
+    "voice": "zh-CN-YunxiNeural",
+    "rate": "+14%",
+    "volume": "+0%",
+    "pitch": "+0Hz"
+  },
+  "bgm": {
+    "path": "assets/ambient-tech-bgm.wav",
+    "volume_db": -20.0,
+    "duck_db": -10.0
+  },
+  "subtitle": {
+    "font_size": 42,
+    "outline": 3,
+    "color": "#F8FAFC",
+    "highlight_color": "#38BDF8",
+    "box_color": "rgba(10, 15, 28, 0.82)",
+    "safe_margin_bottom_16_9": 78,
+    "safe_margin_bottom_9_16": 280,
+    "safe_margin_x_16_9": 80,
+    "safe_margin_x_9_16": 88,
+    "max_chars_per_line_16_9": 22,
+    "max_chars_per_line_9_16": 13
+  },
+  "scenes": [
+    {
+      "id": "s1_ospf_bridge",
+      "narration": "只会单区域 OSPF 和 VLAN，怎么看懂华为云网？切到新手人话模式，六张起步桥接卡把新概念秒变老熟人。",
+      "highlight_words": ["OSPF", "VLAN", "新手人话", "起步桥接"],
+      "actions": [
+        { "type": "click", "selector": "#tbNav a[href=\"#m0\"]" },
+        { "type": "spotlight", "selector": "#modeSeg", "duration_ms": 1100 },
+        { "type": "click", "selector": "#modeSeg button[data-mode=\"novice\"]" },
+        { "type": "scrollIntoView", "selector": "#bridgeGrid" },
+        { "type": "click", "selector": "#bridgeGrid .bcard[data-id=\"vrf-rd-rt-l3vni\"] button[data-act=\"expand\"]" },
+        { "type": "spotlight", "selector": "#bridgeGrid .bcard[data-id=\"vrf-rd-rt-l3vni\"]", "duration_ms": 1800 }
+      ],
+      "pad_after_ms": 300
+    },
+    {
+      "id": "s2_vrf_overlap",
+      "narration": "两家租户网关都配点二零六为何不冲突？点选主机查平行宇宙路由表，VRF 与 L3VNI 让重叠地址彻底隔离。",
+      "highlight_words": ["平行宇宙", "VRF", "L3VNI", "重叠地址"],
+      "actions": [
+        { "type": "scrollIntoView", "selector": "#universe" },
+        { "type": "click", "selector": "#universe .ipchip[data-ip=\"192.168.182.201\"]" },
+        { "type": "spotlight", "selector": "#universe .uni-cols", "duration_ms": 2000 }
+      ],
+      "pad_after_ms": 300
+    },
+    {
+      "id": "s3_topo_tenants",
+      "narration": "切到四层拓扑 Overlay 视图，依次过滤 XuanLong 与 AFTi 租户，3000 与 4000 号隧道各自独立。",
+      "highlight_words": ["Overlay", "XuanLong", "AFTi", "3000", "4000"],
+      "actions": [
+        { "type": "click", "selector": "#tbNav a[href=\"#m1\"]" },
+        { "type": "click", "selector": "#layerSeg button[data-layer=\"over\"]" },
+        { "type": "click", "selector": "#tenantSeg button[data-tenant=\"XuanLong\"]" },
+        { "type": "wait", "ms": 900 },
+        { "type": "click", "selector": "#tenantSeg button[data-tenant=\"AFTi\"]" },
+        { "type": "spotlight", "selector": "#mainTopo", "duration_ms": 1600 }
+      ],
+      "pad_after_ms": 300
+    },
+    {
+      "id": "s4_evpn_control",
+      "narration": "打开 EVPN 控制平面，主机上线触发 Type-2 路由经双 Spine 反射全网，远端按 RT 标签自动分流落表。",
+      "highlight_words": ["EVPN", "Type-2", "Spine", "RT"],
+      "actions": [
+        { "type": "click", "selector": "#tbNav a[href=\"#m3\"]" },
+        { "type": "click", "selector": "#cpPanel .stage[data-stage=\"1\"]" },
+        { "type": "wait", "ms": 1100 },
+        { "type": "click", "selector": "#cpPanel .stage[data-stage=\"3\"]" },
+        { "type": "spotlight", "selector": "#cpPanel .route-card", "duration_ms": 1800 }
+      ],
+      "pad_after_ms": 300
+    },
+    {
+      "id": "s5_packet_walk",
+      "narration": "进入模块四开启全屏演播聚焦，跑跨网段对称 IRB 剧本，底部联动栏实时拆解 UDP 4789 与外层 VXLAN 加壳剥壳。",
+      "highlight_words": ["全屏演播", "对称 IRB", "UDP 4789", "VXLAN", "加壳剥壳"],
+      "actions": [
+        { "type": "click", "selector": "#tbNav a[href=\"#m4\"]" },
+        { "type": "click", "selector": "#m4Tabs button[data-tab=\"pw\"]" },
+        { "type": "click", "selector": "button[data-theater-btn=\"m4\"]" },
+        { "type": "click", "selector": "#scSeg button[data-sc=\"1\"]" },
+        { "type": "click", "selector": "#m4Panel .hop[data-hop=\"1\"]" },
+        { "type": "spotlight", "selector": "#dpHud", "duration_ms": 2000 },
+        { "type": "click", "selector": "#m4Panel .hop[data-hop=\"3\"]" },
+        { "type": "director", "command": "highlightCapsule", "args": { "hop": 4 } }
+      ],
+      "pad_after_ms": 350
+    },
+    {
+      "id": "s6_mlag_failover",
+      "narration": "最后模拟 Leaf1A 整机宕机，流量毫秒级收敛至兄弟机 Leaf1B，共享任播 VTEP 不变，实现零丢包双活容灾。",
+      "highlight_words": ["Leaf1A", "整机宕机", "Leaf1B", "VTEP", "双活容灾"],
+      "actions": [
+        { "type": "click", "selector": "button[data-theater-btn=\"m4\"]" },
+        { "type": "click", "selector": "#m4Tabs button[data-tab=\"fault\"]" },
+        { "type": "click", "selector": "#m4Panel .fopt[data-fault=\"leaf1a-crash\"]" },
+        { "type": "wait", "ms": 900 },
+        { "type": "click", "selector": "#m4Tabs button[data-tab=\"pw\"]" },
+        { "type": "click", "selector": "#m4Panel .hop[data-hop=\"1\"]" },
+        { "type": "spotlight", "selector": "#dpTopo", "duration_ms": 1800 }
+      ],
+      "pad_after_ms": 450
+    }
+  ]
+}

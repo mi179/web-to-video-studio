@@ -216,10 +216,17 @@ def run_render(o: Options) -> int:
             cards = subtitles.render_cards(cues, style, work / f"cards-{tag}")
             placements = subtitles.plan_placements(cards, spots, style)
             _, _, fam = subtitles.find_font()
-            ass_path = out_dir / f"{name}-{tag}.ass"
+            if o.sub_engine == "none":
+                # 纯净无硬字幕画面：把 .ass 放在 MP4 同目录同名，方便播放器自动挂载软字幕或拖入剪辑软件
+                ass_path = out_dir / f"{name}-{tag}.ass"
+            else:
+                # 画面已烧录圆角硬字幕：把备份 .ass 收入 subtitles/ 子目录，防止 IINA/VLC/MPV 自动挂载同名外挂字幕造成双重字幕叠影！
+                (out_dir / f"{name}-{tag}.ass").unlink(missing_ok=True)
+                ass_path = out_dir / "subtitles" / f"{name}-{tag}.ass"
             subtitles.write_ass(ass_path, placements, style, fam, sb.meta.title)
             moved = sum(1 for p in placements if any(s.moved for s in p.segments))
-            util.ok(f"字幕 {len(cues)} 条（避让聚光 {moved} 条，软折行 {sum(c.wrapped for c in cards)} 条）")
+            mode_tip = "纯净画面 + 外挂 ASS（未烧录硬字幕）" if o.sub_engine == "none" else f"已烧录圆角硬字幕（备份 ASS 存于 subtitles/{ass_path.name}）"
+            util.ok(f"字幕 {len(cues)} 条（{mode_tip}；避让聚光 {moved} 条，软折行 {sum(c.wrapped for c in cards)} 条）")
 
             mp4 = out_dir / f"{name}-{tag}.mp4"
             comp = composer.compose(
@@ -229,7 +236,10 @@ def run_render(o: Options) -> int:
             util.ok(f"成片 {mp4.name}")
             gate = verify.verify_output(
                 mp4, expected_ms=manifest["total_duration_ms"], width=style.width, height=style.height, bgm=bool(bgm_cfg),
-                last_pad_ms=int(manifest["scenes"][-1]["pad_after_ms"]), placements=placements, style=style, raise_on_fail=False,
+                last_pad_ms=int(manifest["scenes"][-1]["pad_after_ms"]),
+                placements=None if o.sub_engine == "none" else placements,
+                style=None if o.sub_engine == "none" else style,
+                raise_on_fail=False,
             )
             for c in gate["checks"]:
                 (util.ok if c["ok"] else util.fail)(f"门禁 {c['name']}: {c['detail'][:150]}")

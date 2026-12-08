@@ -125,7 +125,9 @@ def compose(
     f: list[str] = []
     f.append(f"[0:v]fps={FPS},scale={W}:{H}:flags=bicubic,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=2[v0]")
     cur = "v0"
-    if sub_engine == "ass":
+    if sub_engine == "none":
+        pass
+    elif sub_engine == "ass":
         assert ass_path is not None
         esc = str(ass_path).replace("\\", "/").replace(":", r"\:").replace("'", r"\'")
         f.append(f"[{cur}]ass='{esc}'[vsub]")

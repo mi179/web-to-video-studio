@@ -36,7 +36,13 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--retry-scene", action="append", default=[], metavar="ID", help="强制重新合成指定分镜的语音（可重复）；其余分镜走缓存")
     r.add_argument("--output-dir", default=None, help="成片输出目录，缺省 ./outputs")
     r.add_argument("--work-dir", default=None, help="中间文件目录，缺省 ./.w2v-work/<output_name>")
-    r.add_argument("--sub-engine", choices=["rgba", "ass"], default="rgba", help="字幕压制方式：rgba=PNG 叠加（默认，不依赖 libass）/ ass=烧录（需 libass）")
+    r.add_argument(
+        "--sub-engine",
+        choices=["rgba", "ass", "none"],
+        default="rgba",
+        help="字幕压制方式：rgba=圆角硬字幕烧录进画面（默认，.ass 存入 subtitles/ 子目录防播放器重影）/ ass=libass 烧录 / none=画面不烧录硬字幕，仅生成同名外挂 .ass",
+    )
+    r.add_argument("--no-burn-subtitles", action="store_true", help="等同 --sub-engine none：成片不压制硬字幕，仅输出纯净画面 MP4 + 外挂 .ass")
     r.add_argument("-v", "--verbose", action="store_true", help="详细输出")
     return p
 
@@ -57,10 +63,11 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         from studio import pipeline
 
+        sub_eng = "none" if args.no_burn_subtitles else args.sub_engine
         opts = pipeline.Options(
             storyboard=args.storyboard, aspect=args.aspect, dry_run=args.dry_run, no_bgm=args.no_bgm,
             retry_scenes=set(args.retry_scene), output_dir=Path(args.output_dir) if args.output_dir else None,
-            work_dir=Path(args.work_dir) if args.work_dir else None, sub_engine=args.sub_engine, verbose=args.verbose,
+            work_dir=Path(args.work_dir) if args.work_dir else None, sub_engine=sub_eng, verbose=args.verbose,
         )
         return pipeline.run_dry(opts) if args.dry_run else pipeline.run_render(opts)
     except GateError as exc:

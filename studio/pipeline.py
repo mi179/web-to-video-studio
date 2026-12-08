@@ -220,12 +220,14 @@ def run_render(o: Options) -> int:
                 # 纯净无硬字幕画面：把 .ass 放在 MP4 同目录同名，方便播放器自动挂载软字幕或拖入剪辑软件
                 ass_path = out_dir / f"{name}-{tag}.ass"
             else:
-                # 画面已烧录圆角硬字幕：把备份 .ass 收入 subtitles/ 子目录，防止 IINA/VLC/MPV 自动挂载同名外挂字幕造成双重字幕叠影！
+                # 画面已烧录圆角硬字幕：把备份 .ass 写入 work_dir/ass/（完全移出 output_dir 及其任何子目录，
+                # 因为 IINA/mpv 默认会自动递归搜索同目录及 sub/subs/subtitles/ 子目录下的同名 .ass 造成双重字幕叠影！）
                 (out_dir / f"{name}-{tag}.ass").unlink(missing_ok=True)
-                ass_path = out_dir / "subtitles" / f"{name}-{tag}.ass"
+                (out_dir / "subtitles" / f"{name}-{tag}.ass").unlink(missing_ok=True)
+                ass_path = work / "ass" / f"{name}-{tag}.ass"
             subtitles.write_ass(ass_path, placements, style, fam, sb.meta.title)
             moved = sum(1 for p in placements if any(s.moved for s in p.segments))
-            mode_tip = "纯净画面 + 外挂 ASS（未烧录硬字幕）" if o.sub_engine == "none" else f"已烧录圆角硬字幕（备份 ASS 存于 subtitles/{ass_path.name}）"
+            mode_tip = "纯净画面 + 外挂 ASS（未烧录硬字幕）" if o.sub_engine == "none" else f"已烧录圆角硬字幕（备份 ASS 存于 {ass_path}）"
             util.ok(f"字幕 {len(cues)} 条（{mode_tip}；避让聚光 {moved} 条，软折行 {sum(c.wrapped for c in cards)} 条）")
 
             mp4 = out_dir / f"{name}-{tag}.mp4"

@@ -40,7 +40,7 @@ $PY out/w2v.py render out/storyboards/vxlan-mlag-60s.json --aspect both --output
 | `--retry-scene ID` | 强制重新合成指定分镜的语音（可重复），其余分镜命中缓存 |
 | `--output-dir DIR` | 成片目录，缺省 `./outputs` |
 | `--work-dir DIR` | 中间文件目录（语音缓存、录屏、字幕卡片），缺省 `./.w2v-work/<output_name>` |
-| `--sub-engine rgba\|ass\|none` | 字幕模式；默认 `rgba` = 预渲染圆角硬字幕烧录进画面（`.ass` 存入 `subtitles/` 子目录防止播放器重复挂载重影）；`ass` = libass 烧录；`none`（或 `--no-burn-subtitles`）= 纯净无硬字幕画面 + 同目录外挂 `.ass` |
+| `--sub-engine rgba\|ass\|none` | 字幕模式；默认 `rgba` = 预渲染圆角硬字幕烧录进画面（备份 `.ass` 存入 `work_dir/ass/`，保持 `output_dir` 纯净，彻底防止 IINA/mpv 自动扫描 `subtitles/` 子目录造成双重字幕叠影）；`ass` = libass 烧录；`none`（或 `--no-burn-subtitles`）= 纯净无硬字幕画面 + 同目录外挂 `.ass` |
 | `--no-burn-subtitles` | 等同 `--sub-engine none`：画面不压制硬字幕，可在播放器内自由开关或拖入剪辑软件 |
 | `-v` | 详细输出 |
 
@@ -49,7 +49,7 @@ $PY out/w2v.py render out/storyboards/vxlan-mlag-60s.json --aspect both --output
 | 文件 | 内容 |
 |---|---|
 | `<output_name>-16x9.mp4` / `-9x16.mp4` | 成片：H.264 yuv420p + AAC 48kHz 立体声，`moov` 在 `mdat` 前（faststart） |
-| `subtitles/<output_name>-16x9.ass` / `-9x16.ass` | 独立 ASS 字幕文件（存入 `subtitles/` 子目录，避免 IINA/VLC/PotPlayer 自动加载同名 `.ass` 与硬字幕叠出双影；`--no-burn-subtitles` 模式下直接放在 MP4 同目录） |
+| `work_dir/ass/<output_name>-16x9.ass` / `-9x16.ass` | 独立 ASS 字幕备份（默认移出 `output_dir` 以防 IINA/mpv 自动挂载同名外挂字幕导致重影；`--no-burn-subtitles` 模式下直接生成在 `output_dir`） |
 | `timing-manifest.json` | 逐镜起止、词边界、字幕起点与纵向位置 |
 | `render-report.json` | TTS 缓存命中、人声归一化、逐画幅的合成参数、**门禁结果**、字幕起点与首词真值的误差 |
 | `recording-report.json` | 逐镜**实际**起止与偏差、逐动作起止与预算压缩比、聚光矩形 `[x,y,w,h]` + 时间窗 `[t0,t1]`、导演接口调用记录、`allow_js_click` 记录、页面内容指纹 |

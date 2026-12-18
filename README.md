@@ -42,8 +42,6 @@ PLAYWRIGHT_BROWSERS_PATH=.pw-browsers .venv/bin/python -m playwright install chr
 .venv/bin/python w2v.py check
 ```
 
-自检提示的修复命令里，Python 路径写的是作者电脑上的位置，照着换成你自己的 `.venv/bin/python` 就行。
-
 ## 快速开始：做一段 10 秒的小视频
 
 仓库里自带的示例剧本 `storyboards/vxlan-mlag-60s.json` 指向一个没有公开的网页，**别人拿到仓库是跑不起来的**。下面这个最小例子可以直接用。

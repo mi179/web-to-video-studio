@@ -16,7 +16,7 @@ def main():
     for k in ("meta", "target", "aspect", "theme_init", "tts", "bgm", "subtitle", "scenes"):
         if k not in sb:
             raise SystemExit(f"storyboard 缺少顶层字段：{k}")
-    target = Path(sb["target"])
+    target = ROOT / sb["target"]  # 相对路径从仓库根目录算
     if not target.is_file():
         raise SystemExit(f"靶标 HTML 不存在：{target}")
     scenes = sb["scenes"]

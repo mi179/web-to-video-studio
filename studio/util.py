@@ -20,7 +20,7 @@ from typing import Any
 
 from .errors import StudioError
 
-ENGINE_ROOT = Path(__file__).resolve().parent.parent  # 即 out/
+ENGINE_ROOT = Path(__file__).resolve().parent.parent  # 仓库根目录
 DEFAULT_PW_BROWSERS = str(ENGINE_ROOT / ".pw-browsers")
 FPS = 30
 VENV_PY = str(ENGINE_ROOT / ".venv/bin/python")
@@ -242,5 +242,5 @@ def require_pkg(module: str, dist: str) -> None:
     if not found:
         raise StudioError(
             f"缺少 Python 依赖 `{dist}`（当前解释器 {sys.executable}）",
-            hint=f"请用项目虚拟环境运行：{VENV_PY} out/w2v.py ...；或执行 `{VENV_PY} -m pip install {dist}`",
+            hint=f"请用项目虚拟环境运行：{VENV_PY} w2v.py ...；或执行 `{VENV_PY} -m pip install {dist}`",
         )

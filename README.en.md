@@ -42,8 +42,6 @@ PLAYWRIGHT_BROWSERS_PATH=.pw-browsers .venv/bin/python -m playwright install chr
 .venv/bin/python w2v.py check
 ```
 
-The fix commands printed by `check` contain a Python path from the author's machine; replace it with your own `.venv/bin/python`.
-
 ## Quick start: a 10-second video
 
 The bundled storyboard `storyboards/vxlan-mlag-60s.json` points at a page that is not public, **so it will not run for anyone else**. Use this minimal example instead.

@@ -29,7 +29,7 @@ def run_check() -> int:
             problems.append((name, fix))
 
     if sys.version_info < (3, 9):
-        row(False, "Python", f"{sys.version.split()[0]}（需要 ≥ 3.9）", f"{util.VENV_PY} out/w2v.py check")
+        row(False, "Python", f"{sys.version.split()[0]}（需要 ≥ 3.9）", f"{util.VENV_PY} w2v.py check")
     else:
         row(True, "Python", sys.version.split()[0])
 
@@ -79,7 +79,7 @@ def run_check() -> int:
         for name, fix in problems:
             util.log(f"    [{name}]  {fix}")
         util.log("")
-        util.log(f"  提示：推荐直接使用项目虚拟环境运行：{util.VENV_PY} out/w2v.py check")
+        util.log(f"  提示：推荐直接使用项目虚拟环境运行：{util.VENV_PY} w2v.py check")
         return 1
     util.log("✓ 环境就绪，可以渲染。")
     return 0

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Web-to-Video Studio —— 把任意网页按分镜剧本演播并配音成片。
 
-    python out/w2v.py check
-    python out/w2v.py render storyboard.json --aspect both
-    python out/w2v.py render storyboard.json --dry-run --aspect both
-    python out/w2v.py render storyboard.json --retry-scene s3 --no-bgm
-    python out/w2v.py validate storyboard.json
+    python w2v.py check
+    python w2v.py render storyboard.json --aspect both
+    python w2v.py render storyboard.json --dry-run --aspect both
+    python w2v.py render storyboard.json --retry-scene s3 --no-bgm
+    python w2v.py validate storyboard.json
 
 本入口只依赖标准库：缺第三方包时 ``check`` 会列清单与修复命令（退出码 1），不会吐 Traceback。
 """
